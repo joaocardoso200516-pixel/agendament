@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendamento</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; }
+        button { width: 100%; padding: 15px; background: #25d366; color: white; border: none; cursor: pointer; }
+        #areaPix { display: none; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Agendar</h1>
+    <input type="text" id="nome" placeholder="Seu nome">
+    <select id="servico">
+        <option>Corte</option>
+        <option>Manicure</option>
+    </select>
+    <select id="pagamento" onchange="verificarPix(this.value)">
+        <option value="Local">Pagar no local</option>
+        <option value="Pix">Pix</option>
+    </select>
+
+    <div id="areaPix">
+        <p>Chave Pix: <span id="chaveTexto"></span></p>
+        <img id="qrCode" src="" alt="QR" style="width: 200px;">
+    </div>
+
+    <button onclick="enviar()">Confirmar</button>
+</div>
+
+<script>
+    var MEU_WHATSAPP = "5511999999999"; 
+    var MINHA_CHAVE_PIX = "SUA_CHAVE_AQUI"; 
+
+    function verificarPix(valor) {
+        var area = document.getElementById('areaPix');
+        if (valor == 'Pix') {
+            area.style.display = 'block';
+            document.getElementById('chaveTexto').innerText = MINHA_CHAVE_PIX;
+            document.getElementById('qrCode').src = 'https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=' + MINHA_CHAVE_PIX;
+        } else {
+            area.style.display = 'none';
+        }
+    }
+
+    function enviar() {
+        var nome = document.getElementById('nome').value;
+        var servico = document.getElementById('servico').value;
+        var msg = "Ola, quero agendar: " + servico + ". Meu nome e " + nome;
+        window.open('https://wa.me/' + MEU_WHATSAPP + '?text=' + encodeURIComponent(msg));
+    }
+</script>
+</body>
+</html>
